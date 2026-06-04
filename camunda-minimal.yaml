@@ -1,0 +1,47 @@
+global:
+  identity:
+    auth:
+      enabled: false        # disables OAuth for local dev
+
+optimize:
+  enabled: false
+
+webModeler:
+  enabled: false
+
+console:
+  enabled: false
+
+connectors:
+  enabled: false
+
+elasticsearch:
+  enabled: false
+
+orchestration:
+  # H2 mandates a single broker / single partition
+  clusterSize: "1"
+  partitionCount: "1"
+  replicationFactor: "1"
+
+  # swap the secondary-storage exporter: off the ES "camunda" exporter, on the RDBMS one
+  exporters:
+    camunda:
+      enabled: false
+    rdbms:
+      enabled: true
+
+  # point secondary storage at file-based H2 on the broker's own PVC
+  data:
+    secondaryStorage:
+      type: rdbms
+      rdbms:
+        url: jdbc:h2:file:./data/h2db   # use jdbc:h2:mem:camunda for throwaway in-memory
+        username: sa
+        password: ""
+
+  # expose gRPC (26500) + HTTP (8080 -> Operate/Tasklist/Identity/REST) via NodePort
+  service:
+    type: NodePort
+    grpcPort: 26500
+    httpPort: 8080

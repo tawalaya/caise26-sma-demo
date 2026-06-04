@@ -1,0 +1,34 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: sma-kind-cluster
+kubeadmConfigPatches:
+- |
+  kind: ClusterConfiguration
+  apiServer:
+    extraArgs:
+      service-node-port-range: "30980-30990"
+nodes:
+- role: control-plane
+  extraPortMappings:
+  # prometheus
+  - containerPort: 30990
+    hostPort: 9090
+  # grafana
+  - containerPort: 30989
+    hostPort: 3000
+  # camunda
+  - containerPort: 30987 
+    hostPort: 8080
+  # camunda gRPC
+  - containerPort: 30988
+    hostPort: 26500
+  # NodePorts
+  - containerPort: 30980
+    hostPort: 30980
+  - containerPort: 30981
+    hostPort: 30981
+  - containerPort: 30982
+    hostPort: 30982
+- role: worker
+  labels:
+    role: sut

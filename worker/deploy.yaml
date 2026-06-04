@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: caise-demo
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: charge-worker-auth
+  namespace: caise-demo
+type: Opaque
+stringData:
+  username: "demo"
+  password: "demo"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: charge-worker-flag
+  namespace: caise-demo
+data:
+  slow_worker: "false"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: charge-worker
+  namespace: caise-demo
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: charge-worker } }
+  template:
+    metadata: { labels: { app: charge-worker } }
+    spec:
+      containers:
+        - name: worker
+          image: charge-worker:0.1.0
+          env:
+            # pyzeebe gRPC channel wants host:port (no scheme).
+            - name: ZEEBE_ADDRESS
+              value: "camunda-zeebe-gateway.orchestration.svc:26500"
+            - name: AUTO_DEPLOY
+              value: "true"
+            - name: AUTH
+              value: "basic"
+            - name: CAMUNDA_BASIC_AUTH_USERNAME
+              valueFrom:
+                secretKeyRef: { name: charge-worker-auth, key: username }
+            - name: CAMUNDA_BASIC_AUTH_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: charge-worker-auth, key: password }
+          volumeMounts:
+            - name: flag-volume
+              mountPath: /flags
+              readOnly: true
+      volumes:
+        - name: flag-volume
+          configMap: { name: charge-worker-flag }
+      restartPolicy: Always

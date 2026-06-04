@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#444"/>
+    </marker>
+    <marker id="arrowE" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#0a7d3c"/>
+    </marker>
+    <marker id="arrowM" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c2410c"/>
+    </marker>
+    <style>
+      .title{font-size:22px;font-weight:700;fill:#1a1a2e}
+      .ns{font-size:13px;font-weight:700;fill:#5b6472;letter-spacing:.5px}
+      .pod{font-size:15px;font-weight:600;fill:#13233a}
+      .lbl{font-size:11px;fill:#333;font-weight:600}
+      .lblE{font-size:11px;fill:#0a7d3c;font-weight:600}
+      .lblM{font-size:11px;fill:#c2410c;font-weight:600}
+      .np{font-size:10px;fill:#7a48c9;font-weight:700}
+    </style>
+  </defs>
+
+  <rect width="1100" height="760" fill="#f6f8fb"/>
+  <text x="40" y="46" class="title">caise-demo — Kind cluster (SMA energy-measurement demo)</text>
+
+  <!-- ===== Kind cluster boundary ===== -->
+  <rect x="40" y="70" width="740" height="650" fill="#ffffff" stroke="#326ce5" stroke-width="2.5"/>
+  <text x="62" y="98" font-size="15" font-weight="700" fill="#326ce5">Kind cluster: caise-demo</text>
+
+  <!-- ===== orchestration ns ===== -->
+  <rect x="70" y="120" width="380" height="250" fill="#eef3fd" stroke="#9bb6ec" stroke-dasharray="5 4"/>
+  <text x="86" y="142" class="ns">ns: orchestration</text>
+
+  <!-- Camunda gateway -->
+  <rect x="92" y="158" width="336" height="110" fill="#ff6d3b" opacity="0.12" stroke="#ff6d3b" stroke-width="1.5"/>
+  <text x="108" y="200" class="pod">Camunda Platform</text>
+  <text x="108" y="248" class="np">NodePort 30987 → HTTP 8080 · 30988 → gRPC 26500</text>
+
+  <!-- camunda DB -->
+  <rect x="92" y="294" width="160" height="56" fill="#dfe8f7" stroke="#9bb6ec"/>
+  <text x="108" y="328" class="pod">H2 DB</text>
+
+  <!-- ===== caise-demo ns ===== -->
+  <rect x="70" y="392" width="380" height="200" fill="#eafaf0" stroke="#7fd0a3" stroke-dasharray="5 4"/>
+  <text x="86" y="414" class="ns">ns: caise-demo</text>
+
+  <rect x="92" y="430" width="336" height="140" fill="#3776ab" opacity="0.12" stroke="#3776ab" stroke-width="1.5"/>
+  <text x="108" y="478" class="pod">charge-worker</text>
+  <text x="108" y="502" class="np">Python container · pyzeebe</text>
+  <text x="108" y="546" class="np">→ camunda-zeebe-gateway.orchestration.svc:26500</text>
+
+  <!-- ===== monitoring ns ===== -->
+  <rect x="470" y="120" width="290" height="250" fill="#fff4ec" stroke="#f3b58c" stroke-dasharray="5 4"/>
+  <text x="486" y="142" class="ns">ns: monitoring</text>
+
+  <rect x="492" y="158" width="246" height="92" fill="#e6522c" opacity="0.13" stroke="#e6522c" stroke-width="1.5"/>
+  <text x="508" y="200" class="pod">Prometheus</text>
+  <text x="508" y="238" class="np">NodePort 30990</text>
+
+  <rect x="492" y="266" width="246" height="86" fill="#f46800" opacity="0.13" stroke="#f46800" stroke-width="1.5"/>
+  <text x="508" y="306" class="pod">Grafana</text>
+  <text x="508" y="340" class="np">NodePort 30989</text>
+
+  <!-- ===== kepler ns ===== -->
+  <rect x="470" y="392" width="290" height="200" fill="#f3eefe" stroke="#b79ce8" stroke-dasharray="5 4"/>
+  <text x="486" y="414" class="ns">ns: kepler</text>
+
+  <rect x="492" y="430" width="246" height="140" fill="#6b3fa0" opacity="0.13" stroke="#6b3fa0" stroke-width="1.5"/>
+  <text x="508" y="508" class="pod">Kepler</text>
+  <text x="508" y="540" class="np">per-pod energy</text>
+
+  <!-- ===== external: SMA / test_driver ===== -->
+  <rect x="840" y="300" width="220" height="180" fill="#ffffff" stroke="#0a7d3c" stroke-width="2.5"/>
+  <text x="860" y="332" font-size="15" font-weight="700" fill="#0a7d3c">External — host</text>
+  <text x="860" y="372" class="pod">test_driver.py</text>
+  <text x="860" y="398" class="np">SMA — Sustainability</text>
+  <text x="860" y="414" class="np">Measurement Agent</text>
+
+  <!-- ===== EDGES ===== -->
+  <!-- worker -> gateway (gRPC) -->
+  <path d="M260,430 L260,268" fill="none" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="268" y="352" class="lbl">gRPC 26500</text>
+
+  <!-- camunda -> H2 -->
+  <path d="M172,268 L172,294" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- kepler -> prometheus (scrape) -->
+  <path d="M615,430 L615,352" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#arrowM)"/>
+  <text x="623" y="392" class="lblM">scrape metrics</text>
+
+  <!-- prometheus -> grafana -->
+  <path d="M615,250 L615,266" fill="none" stroke="#c2410c" stroke-width="1.6" marker-end="url(#arrowM)"/>
+
+  <!-- kepler watches worker (energy sampling) -->
+  <path d="M492,500 L432,500" fill="none" stroke="#6b3fa0" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+  <!-- SMA -> Prometheus (read energy) : hard turns -->
+  <path d="M900,300 L900,205 L742,205" fill="none" stroke="#0a7d3c" stroke-width="2" marker-end="url(#arrowE)"/>
+  <text x="772" y="198" class="lblE">read energy :30990</text>
+
+  <!-- SMA -> Camunda HTTP : route over the top, hard turns -->
+  <path d="M980,300 L980,92 L300,92 L300,156" fill="none" stroke="#0a7d3c" stroke-width="2" marker-end="url(#arrowE)"/>
+  <text x="560" y="84" class="lblE">control via Camunda HTTP :30987</text>
+
+  <!-- legend -->
+  <rect x="840" y="540" width="220" height="160" fill="#ffffff" stroke="#dde3ec"/>
+  <text x="858" y="566" font-size="13" font-weight="700" fill="#1a1a2e">Legend</text>
+  <line x1="858" y1="586" x2="888" y2="586" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="896" y="590" class="np" fill="#333">workflow / gRPC</text>
+  <line x1="858" y1="610" x2="888" y2="610" stroke="#c2410c" stroke-width="2" marker-end="url(#arrowM)"/>
+  <text x="896" y="614" class="np" fill="#c2410c">metrics pipeline</text>
+  <line x1="858" y1="634" x2="888" y2="634" stroke="#0a7d3c" stroke-width="2" marker-end="url(#arrowE)"/>
+  <text x="896" y="638" class="np" fill="#0a7d3c">SMA (external)</text>
+  <line x1="858" y1="658" x2="888" y2="658" stroke="#6b3fa0" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="896" y="662" class="np" fill="#6b3fa0">energy sampling</text>
+  <text x="858" y="690" class="np">NodePort = host access</text>
+</svg>

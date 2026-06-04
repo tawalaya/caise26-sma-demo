@@ -1,0 +1,37 @@
+spec:
+  clusterIP: 10.96.93.215
+  clusterIPs:
+  - 10.96.93.215
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: server
+    nodePort: 30981
+    port: 9600
+    protocol: TCP
+    targetPort: 9600
+  - name: http
+    nodePort: 30982
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  - name: grpc
+    nodePort: 30980
+    port: 26500
+    protocol: TCP
+    targetPort: 26500
+  publishNotReadyAddresses: true
+  selector:
+    app: camunda-platform
+    app.kubernetes.io/component: zeebe-broker
+    app.kubernetes.io/instance: camunda
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: camunda-platform
+    app.kubernetes.io/part-of: camunda-platform
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

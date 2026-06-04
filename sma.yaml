@@ -1,0 +1,51 @@
+sma:
+  version: 0.2.1
+  services:
+    prometheus:
+      address: http://localhost:9090
+  observation:
+    mode: timer
+    window:
+      left: 10s
+      right: 10s
+    max_duration: 1m
+    targets:
+      - name: demo
+        namespace: caise-demo
+      - name: infra
+        namespace: orchestration
+    environment:
+      collector: prometheus
+  measurements:
+    - pod_cpu_seconds:
+        type: raw
+        layer: pod
+        unit: cpu_time_seconds
+        query: sum by (id,pod) (container_cpu_usage_seconds_total{namespace="${namespace}"})
+        step: 10
+        target:
+          - demo
+    - pod_energy_joules:
+        type: raw
+        layer: pod
+        unit: joules
+        query: sum by (container_id,container_name) (
+                kepler_container_core_joules_total{container_namespace="${namespace}"}
+              )
+        step: 10
+        target:
+          - demo
+    - infra_energy_joules:
+        type: raw
+        layer: node
+        unit: joules
+        query: sum by (container_id,container_name) (
+                kepler_container_core_joules_total{container_namespace="${namespace}"}
+              )
+        step: 10
+        target:
+          - infra
+  report:
+    format: csv
+    location: reports/run_${startTime}_${runHash}/
+    filename: "${name}.csv"
